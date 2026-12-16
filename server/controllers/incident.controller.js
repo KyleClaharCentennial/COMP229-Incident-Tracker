@@ -1,6 +1,6 @@
 import Incident from "../models/incident.model.js";
 import extend from "lodash/extend.js";
-import errorHandler from "./error.controller.js";
+import errorHandler from "../helpers/dbErrorHandler.js";
 
 const create = async (req, res) => {
   try {
