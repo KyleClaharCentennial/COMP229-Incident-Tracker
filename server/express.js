@@ -2,7 +2,7 @@ import express from "express";
 import compress from "compression";
 import cors from "cors";
 import helmet from "helmet";
-import studentRoutes from "./routes/student.routes.js";
+import incidentRoutes from "./routes/incident.routes.js";
 
 const app = express();
 
@@ -11,7 +11,8 @@ app.use(express.urlencoded({ extended: true }));      // 2. parse form bodies
 app.use(compress());                                  // 3. compress responses
 app.use(cors());                                      // 4. allow requests from the React app (CORS)
 app.use(helmet());                                    // 5. add security headers
-app.use("/", studentRoutes);                          // 6. routes AFTER middleware
+app.use("/", incidentRoutes);                         // 6. routes AFTER middleware
+
 
 app.use((err, req, res, next) => {
   if (err.name === "UnauthorizedError") {

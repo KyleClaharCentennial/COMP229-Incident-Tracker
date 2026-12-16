@@ -1,48 +1,48 @@
-import Student from "../models/student.model.js";
+import Incident from "../models/incident.model.js";
 import extend from "lodash/extend.js";
 import errorHandler from "./error.controller.js";
 
 const create = async (req, res) => {
   try {
-    const student = new Student(req.body);
-    await student.save();
-    return res.status(201).json(student);
+    const incident = new Incident(req.body);
+    await incident.save();
+    return res.status(201).json(incident);
   } catch (err) {
     return res.status(400).json({ error: errorHandler.getErrorMessage(err) || err.message });
   }
 };
 const list = async (req, res) => {
   try {
-    res.json(await Student.find());
+    res.json(await Incident.find());
   } catch (err) {
     return res.status(400).json({ error: errorHandler.getErrorMessage(err) || err.message });
   }
 };
-const studentByID = async (req, res, next, id) => {
+const incidentByID = async (req, res, next, id) => {
   try {
-    const student = await Student.findById(id);
-    if (!student) return res.status(400).json({ error: "Student not found" });
-    req.student = student;
+    const incident = await Incident.findById(id);
+    if (!incident) return res.status(400).json({ error: "Incident not found" });
+    req.incident = incident;
     next();
   } catch (err) {
-    return res.status(400).json({ error: "Could not retrieve student" });
+    return res.status(400).json({ error: "Could not retrieve incident" });
   }
 };
-const read = (req, res) => res.json(req.student);
+const read = (req, res) => res.json(req.incident);
 const update = async (req, res) => {
   try {
-    const student = extend(req.student, req.body);
-    await student.save();
-    res.json(student);
+    const incident = extend(req.incident, req.body);
+    await incident.save();
+    res.json(incident);
   } catch (err) {
     return res.status(400).json({ error: errorHandler.getErrorMessage(err) || err.message });
   }
 };
 const remove = async (req, res) => {
   try {
-    res.json(await req.student.deleteOne());
+    res.json(await req.incident.deleteOne());
   } catch (err) {
     return res.status(400).json({ error: errorHandler.getErrorMessage(err) || err.message });
   }
 };
-export default { create, list, studentByID, read, update, remove };
+export default { create, list, incidentByID, read, update, remove };
