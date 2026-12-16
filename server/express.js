@@ -1,0 +1,25 @@
+import express from "express";
+import compress from "compression";
+import cors from "cors";
+import helmet from "helmet";
+import studentRoutes from "./routes/student.routes.js";
+
+const app = express();
+
+app.use(express.json());                              // 1. parse JSON bodies
+app.use(express.urlencoded({ extended: true }));      // 2. parse form bodies
+app.use(compress());                                  // 3. compress responses
+app.use(cors());                                      // 4. allow requests from the React app (CORS)
+app.use(helmet());                                    // 5. add security headers
+app.use("/", studentRoutes);                          // 6. routes AFTER middleware
+
+app.use((err, req, res, next) => {
+  if (err.name === "UnauthorizedError") {
+    res.status(401).json({ error: err.name + ": " + err.message });
+  } else if (err) {
+    res.status(400).json({ error: err.name + ": " + err.message });
+    console.log(err);
+  }
+});
+
+export default app;
