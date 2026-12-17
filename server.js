@@ -17,9 +17,6 @@ mongoose
 mongoose.connection.on("error", () => {
   throw new Error(`unable to connect to database`);
 });
-app.get("/", (req, res) => {
-  res.json({ message: "Welcome to the Student Management System." });
-});
 app.listen(config.port, (err) => {
   if (err) {
     console.log(err);

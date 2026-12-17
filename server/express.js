@@ -1,3 +1,5 @@
+import path from "path";
+import { fileURLToPath } from "url";
 import express from "express";
 import compress from "compression";
 import cors from "cors";
@@ -19,7 +21,15 @@ app.use("/", incidentRoutes);                         // 6. routes AFTER middlew
 app.use("/", userRoutes);
 app.use("/", authRoutes);
 
-
+// Serve the built React app (client/dist) from the same server
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const clientDist = path.join(__dirname, "../client/dist");
+app.use(express.static(clientDist));
+// Any other path that isn't an API route returns React's index.html,
+// so refreshing /profile or /incidents/new still works
+app.get(/^\/(?!api|auth).*/, (req, res) => {
+  res.sendFile(path.join(clientDist, "index.html"));
+});
 
 app.use((err, req, res, next) => {
   if (err.name === "UnauthorizedError") {
