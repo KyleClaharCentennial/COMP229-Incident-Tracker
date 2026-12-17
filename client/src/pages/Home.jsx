@@ -35,6 +35,7 @@ function Home() {
         <div>
           <h1>Incident Tracker</h1>
           <p>Report problems and follow them from Open to Closed.</p>
+          <p className="hint">Now live in the cloud: updates deploy automatically from GitHub.</p>
         </div>
       </div>
 
