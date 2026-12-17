@@ -1,54 +1,27 @@
-import { useState, useEffect } from "react";
-import StudentTable from "./components/StudentTable.jsx";
-import StudentForm from "./components/StudentForm.jsx";
-
-const API = "http://localhost:3000/api/students";
+import { Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import Home from "./pages/Home.jsx";
+import SignIn from "./pages/SignIn.jsx";
+import SignUp from "./pages/SignUp.jsx";
+import IncidentForm from "./pages/IncidentForm.jsx";
+import Profile from "./pages/Profile.jsx";
 
 function App() {
-  const [students, setStudents] = useState([]);
-  const [error, setError] = useState("");
-  const [editingStudent, setEditingStudent] = useState(null);
-
-  const loadStudents = () => {
-    fetch(API)
-      .then((res) => {
-        if (!res.ok) throw new Error("Could not load students");
-        return res.json();
-      })
-      .then((data) => { setStudents(data); setError(""); })
-      .catch((err) => setError(err.message));
-  };
-
-  const deleteStudent = async (id) => {
-    try {
-      const res = await fetch(`${API}/${id}`, { method: "DELETE" });
-      if (!res.ok) throw new Error("Could not delete the student");
-      setError("");
-      loadStudents();
-    } catch (err) {
-      setError(err.message);
-    }
-  };
-
-  useEffect(() => {
-    loadStudents();
-  }, []);
-
   return (
-    <div>
-      <h1>Student Management System</h1>
-      <StudentForm
-        onSaved={() => { setEditingStudent(null); loadStudents(); }}   
-        editingStudent={editingStudent}                                
-        onCancel={() => setEditingStudent(null)}                       
-      />
-      {error && <p>{error}</p>}
-      <StudentTable
-        students={students}
-        onDelete={deleteStudent}
-        onEdit={setEditingStudent}                                     
-      />
-    </div>
+    <>
+      <Navbar />
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/signin" element={<SignIn />} />
+          <Route path="/signup" element={<SignUp />} />
+          <Route path="/incidents/new" element={<ProtectedRoute><IncidentForm /></ProtectedRoute>} />
+          <Route path="/incidents/:id/edit" element={<ProtectedRoute><IncidentForm /></ProtectedRoute>} />
+          <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+        </Routes>
+      </main>
+    </>
   );
 }
 
