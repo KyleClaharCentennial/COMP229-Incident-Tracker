@@ -24,6 +24,7 @@ app.use("/", authRoutes);
 // Serve the built React app (client/dist) from the same server
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const clientDist = path.join(__dirname, "../client/dist");
+app.use("/assets", express.static(path.join(clientDist, "assets"), { maxAge: "1y", immutable: true }));
 app.use(express.static(clientDist));
 // Any other path that isn't an API route returns React's index.html,
 // so refreshing /profile or /incidents/new still works
